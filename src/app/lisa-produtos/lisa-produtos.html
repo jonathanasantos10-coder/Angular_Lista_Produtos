@@ -14,13 +14,16 @@
 
     <div id="div-btns">
       <button type="button" id="btnAdd" class="btnAdd" (click) = "addItem()">Adicionar</button>
-      <button type="reset" id="btnLimpar" class="btnLimpar"> Limpar </button>
+      <button type="reset" id="btnLimpar" class="btnLimpar" (click) = "limpar()"> Limpar </button>
     </div>
   </form>
 
   <div id="div-lista">
-    <div class="div-item">1 - Pão - 3,50</div>
-    <div class="div-item">2 - Manteiga - 16,00</div>
-    <div class="div-item">1 - Café - 17,00</div>
+    @for(elem of listaItens; track elem.idProduto){
+      <div class="div-item"> {{elem.idProduto}} - {{elem.descricaoProduto}} - R$ {{elem.valorUnitario?.toFixed(2)?.replace('.',',')}} </div>
+    }@empty {
+      <div class="div-item"> NENHUM ITEM ADICIONADO </div>
+    }
+  
   </div>
 </div>

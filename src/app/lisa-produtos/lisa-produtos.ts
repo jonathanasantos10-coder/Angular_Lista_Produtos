@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Item } from './item';
 
 @Component({
   selector: 'app-lisa-produtos',
@@ -9,9 +10,29 @@ import { FormsModule } from '@angular/forms';
 })
 export class LisaProdutos {
   descricao_produto: string = ''
-  valor_unitario: number = gi0.0
+  valor_unitario: number = 0.0
+  listaItens : Item[] = []
 
   addItem(){
-    console.log(this.descricao_produto , '<->', this.valor_unitario)
-  }
+   /* let item = new Item(this.descricao_produto, this.valor_unitario)
+  instanciando uma classe com os parametros do contrsuctor */
+
+
+  // instaciando uma classe sem construtor
+  let item = new Item()
+  item.idProduto = this.listaItens.length + 1
+  item.descricaoProduto = this.descricao_produto
+  item.valorUnitario = this.valor_unitario
+
+  this.listaItens.push(item)
+
+   
+  // limpando input apos pushar
+  this.descricao_produto = ''
+  this.valor_unitario = 0
+}
+
+limpar(){
+  this.listaItens.length = 0
+}
 }

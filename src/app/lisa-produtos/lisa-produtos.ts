@@ -12,6 +12,7 @@ export class LisaProdutos {
   descricao_produto: string = ''
   valor_unitario: number = 0.0
   listaItens : Item[] = []
+  status : boolean = false
 
   addItem(){
    /* let item = new Item(this.descricao_produto, this.valor_unitario)
@@ -23,7 +24,7 @@ export class LisaProdutos {
   item.idProduto = this.listaItens.length + 1
   item.descricaoProduto = this.descricao_produto
   item.valorUnitario = this.valor_unitario
-
+  item.status_item = this.status 
   this.listaItens.push(item)
 
    
@@ -34,5 +35,9 @@ export class LisaProdutos {
 
 limpar(){
   this.listaItens.length = 0
+}
+
+Boolean(){
+  this.status = true
 }
 }

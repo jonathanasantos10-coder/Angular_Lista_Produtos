@@ -7,23 +7,31 @@
 
   <form id="formulario">
     <label for="descricao"> Descrição</label>
-    <input type="text" name="descricao" id="descricao" required [(ngModel)] = "descricao_produto" />
+    <input type="text" name="descricao" id="descricao" required [(ngModel)]="descricao_produto" />
 
     <label for="valor_unitario"> Valor Unitário</label>
-    <input type="number" name="valor_unitario" id="valor_unitario" required [(ngModel)] = "valor_unitario" />
+    <input
+      type="number"
+      name="valor_unitario"
+      id="valor_unitario"
+      required
+      [(ngModel)]="valor_unitario"
+    />
 
     <div id="div-btns">
-      <button type="button" id="btnAdd" class="btnAdd" (click) = "addItem()">Adicionar</button>
-      <button type="reset" id="btnLimpar" class="btnLimpar" (click) = "limpar()"> Limpar </button>
+      <button type="button" id="btnAdd" class="btnAdd" (click)="addItem()">Adicionar</button>
+      <button type="reset" id="btnLimpar" class="btnLimpar" (click)="limpar()">Limpar</button>
     </div>
   </form>
 
   <div id="div-lista">
-    @for(elem of listaItens; track elem.idProduto){
-      <div class="div-item"> {{elem.idProduto}} - {{elem.descricaoProduto}} - R$ {{elem.valorUnitario?.toFixed(2)?.replace('.',',')}} </div>
-    }@empty {
-      <div class="div-item"> NENHUM ITEM ADICIONADO </div>
+    @for (elem of listaItens; track elem.idProduto) {
+      <div class="div-item">
+        <input type="checkbox" (click)="boolean" /> &nbsp;&nbsp;&nbsp; {{ elem.idProduto }} -
+        {{ elem.descricaoProduto }} - R$ {{ elem.valorUnitario?.toFixed(2)?.replace('.', ',') }}
+      </div>
+    } @empty {
+      <div class="div-item">NENHUM ITEM ADICIONADO</div>
     }
-  
   </div>
 </div>
